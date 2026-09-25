@@ -337,7 +337,9 @@ sp<IBinder> toBinder(sp<IType> iface) {
             sBnObj = sp<IBinder>(func(static_cast<void*>(ifacePtr)));
 
             if (sBnObj != nullptr) {
-                details::gBnMap.setLocked(ifacePtr, static_cast<BHwBinder*>(sBnObj.get()));
+                details::gBnMap.setLocked(
+                    static_cast<const ::android::hidl::base::V1_0::IBase*>(ifacePtr),
+                    static_cast<BHwBinder*>(sBnObj.get()));
             }
         }
 
